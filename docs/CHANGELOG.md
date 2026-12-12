@@ -645,3 +645,10 @@
   - `index.html`에서 Bootstrap 5.3.3 CSS/JS CDN 링크 전량 삭제 (외부 Bootstrap 네트워크 요청 0건).
   - `src/styles/tailwind.css`를 표준 `@import "tailwindcss";` (Preflight 활성화)로 단순화하고 `App.css`의 레거시 게시판/그리드 규칙 정리.
   - 데스크톱(`1440×900`)·모바일(`390×844`) 전 주요 페이지 실화면 캡처 검수 및 Vitest 31/31·`vite build` 통과 완료.
+
+### 5.68 Dependabot 보안 취약점 일괄 패치 (2026-12-12)
+- **패키지 보안 업데이트 (`package.json`, `package-lock.json`)**:
+  - `react-router-dom` / `react-router`: `7.18.4` → **`7.18.7`** (`GHSA-2rq8-3rm6-2w8f`, `GHSA-qhgm-jj2j-75wj` High 2건 해소).
+  - `gh-pages`: `5.0.0` → **`6.3.0`** (하위 `globby@6.1.0` / `glob@7.2.3` 의존성 제거 → `fast-glob` 전환으로 `GHSA-c6wh-w8c3-cv3g` Moderate 해소).
+  - `terser`: `5.32.0` → **`5.51.4`** (`GHSA-6jpm-p5cq-9q44` 소스맵 노출 Moderate 해소).
+- **검증**: `npm audit` 취약점 **0건** 확인, Vitest 전체 테스트(**10개 파일 / 31개 테스트**) 및 `vite build` 프로덕션 빌드 정상 통과.
