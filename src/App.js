@@ -13,6 +13,7 @@ const Signup = lazy(() => import("./routers/Signup"));
 const ChangePassword = lazy(() => import("./routers/ChangePassword"));
 const Playlist = lazy(() => import("./routers/manage/Playlist"));
 const WeblinkManage = lazy(() => import("./routers/manage/Weblink"));
+const McpTokens = lazy(() => import("./routers/manage/McpTokens"));
 
 const RouteFallback = (
 	<div className="p-4 text-center text-muted">로딩 중...</div>
@@ -39,6 +40,7 @@ export default function App() {
 		nav: [
 			{ name: "재생 목록", url: "/manage/" },
 			{ name: "웹링크", url: "/manage/weblink/" },
+			{ name: "MCP 토큰", url: "/manage/mcp/" },
 		],
 		menu: [{ name: "비밀번호 변경", url: "/changePassword/" }],
 	};
@@ -66,6 +68,7 @@ export default function App() {
 							path="/manage/weblink/"
 							element={<WeblinkManage />}
 						/>
+						<Route path="/manage/mcp/" element={<McpTokens />} />
 						<Route
 							path="/manage/myWeblink/"
 							element={<Navigate to="/manage/weblink/" replace />}

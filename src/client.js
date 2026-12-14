@@ -1,6 +1,6 @@
 import { ApolloClient, createHttpLink, InMemoryCache } from "@apollo/client";
 
-const getGraphqlUri = () => {
+export const getGraphqlUri = () => {
 	const defaultUri = process.env.REACT_APP_GRAPHQL_SERVER_URL;
 	if (typeof window !== "undefined") {
 		if (
@@ -11,6 +11,14 @@ const getGraphqlUri = () => {
 		}
 	}
 	return defaultUri;
+};
+
+export const getMcpEndpointUri = () => {
+	const gqlUri = getGraphqlUri() || "https://jiokkae.com/api/";
+	const normalizedBase = gqlUri
+		.replace(/\/index\.php$/i, "")
+		.replace(/\/+$/, "");
+	return `${normalizedBase}/mcp.php`;
 };
 
 const link = createHttpLink({

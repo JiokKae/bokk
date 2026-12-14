@@ -22,7 +22,7 @@
 - `src/components/`: 헤더, 검색, 웹링크, 유튜브 오프캔버스, 게시판 에디터, 모달 등 재사용 UI 컴포넌트 (`src/components/ui/`: shadcn/ui 공용 컴포넌트)
 - `src/lib/`: UI 유틸리티 (`utils.js` — `cn`)
 - `src/styles/`: 전역 스타일 및 Tailwind v4 테마 토큰 (`tailwind.css`)
-- `src/routers/`: 각 페이지 라우트 컴포넌트 (`Home.js`, `Messageboard.js`, `manage/Weblink.js`, `manage/Playlist.js` 등)
+- `src/routers/`: 각 페이지 라우트 컴포넌트 (`Home.js`, `Messageboard.js`, `manage/Weblink.js`, `manage/Playlist.js`, `manage/McpTokens.js` 등)
 - `src/hooks/`: 재사용 커스텀 훅 (`useWeblinkDnD.js`, `usePlaylistFilter.js`, `useOffcanvasResizer.js`, `useYoutubePlayerController.js` 등)
 - `src/outlets/`: 중첩 라우팅 레이아웃 (`HeaderLayout.js`, `SignLayout.js`)
 - `src/constants/`: GraphQL 쿼리/뮤테이션(`querys.js`), 게임 검색 프로바이더(`gameSearchProviders.js`), 업데이트 이력(`featureHistory.js`)
@@ -44,6 +44,8 @@
    - 모바일 한글 IME 자모 분리 방지 에디터(`IMESafeEditor`), EXIF 정방향 회전 및 WebP 업로드, 백엔드 XSS 필터(`<iframe>` 차단) 호환을 위한 `<oembed>` 자동 치환 전송 구조를 사용합니다.
 4. **업데이트 노트 (`FeatureHistoryModal.js`)**:
    - 작성일 기준 14일 이내 항목 자동 `NEW` 뱃지 부여, 카테고리별 최신순 정렬 및 `이전 업데이트 더보기` 접기/펼치기 토글을 지원합니다.
+5. **MCP / 개인용 API 토큰 관리 (`manage/McpTokens.js`)**:
+   - `/manage/mcp/` 경로에서 외부 MCP 클라이언트 연동용 개인용 API 토큰(PAT) 발급(1회성 원문 노출)·목록 조회·폐기 및 클라이언트별 연결 설정 원클릭 복사를 제공합니다.
 
 ---
 

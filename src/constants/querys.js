@@ -353,6 +353,43 @@ export const IMPORT_PLAYLIST = gql`
 	}
 `;
 
+export const MY_API_TOKENS = gql`
+	query MyApiTokens {
+		myApiTokens {
+			id
+			name
+			tokenPrefix
+			lastUsedAt
+			expiresAt
+			createdAt
+			isExpired
+		}
+	}
+`;
+
+export const CREATE_API_TOKEN = gql`
+	mutation CreateApiToken($name: String!, $expiresInDays: Int) {
+		createApiToken(name: $name, expiresInDays: $expiresInDays) {
+			token {
+				id
+				name
+				tokenPrefix
+				lastUsedAt
+				expiresAt
+				createdAt
+				isExpired
+			}
+			plainTextToken
+		}
+	}
+`;
+
+export const REVOKE_API_TOKEN = gql`
+	mutation RevokeApiToken($id: Int!) {
+		revokeApiToken(id: $id)
+	}
+`;
+
 export const QUERIES_AFFECTED_BY_SIGN = [
 	{ query: ME },
 	{ query: FILES },
@@ -361,4 +398,5 @@ export const QUERIES_AFFECTED_BY_SIGN = [
 	{ query: MY_WEBLINK_GROUPS },
 	{ query: MY_VIDEO_ITEMS },
 	{ query: MY_PLAYLISTS },
+	{ query: MY_API_TOKENS },
 ];

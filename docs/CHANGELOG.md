@@ -666,3 +666,13 @@
   - `gh-pages`: `5.0.0` → **`6.3.0`** (하위 `globby@6.1.0` / `glob@7.2.3` 의존성 제거 → `fast-glob` 전환으로 `GHSA-c6wh-w8c3-cv3g` Moderate 해소).
   - `terser`: `5.32.0` → **`5.51.4`** (`GHSA-6jpm-p5cq-9q44` 소스맵 노출 Moderate 해소).
 - **검증**: `npm audit` 취약점 **0건** 확인, Vitest 전체 테스트(**10개 파일 / 31개 테스트**) 및 `vite build` 프로덕션 빌드 정상 통과.
+
+### 5.70 MCP 원격 연동 및 개인용 API 토큰 관리 페이지 구축 (2026-12-14)
+- **개인용 API 토큰(PAT) GraphQL 연동 (`src/constants/querys.js`, `src/client.js`)**:
+  - `MY_API_TOKENS`, `CREATE_API_TOKEN`, `REVOKE_API_TOKEN` 쿼리/뮤테이션 추가 및 로그인·로그아웃 동기화(`QUERIES_AFFECTED_BY_SIGN`) 연결.
+  - GraphQL 서버 엔드포인트 기반 Streamable HTTP MCP URL 자동 파생 유틸(`getMcpEndpointUri`) 추가.
+- **MCP 토큰 관리 UI (`src/routers/manage/McpTokens.js`, `src/App.js`, `src/constants/featureHistory.js`)**:
+  - 관리 상단 내비게이션에 `MCP 토큰`(`/manage/mcp/`, `React.lazy` 코드 스플리팅) 탭 추가.
+  - 토큰 별칭·유효기간(`무기한`/`30일`/`90일`/`1년`) 지정 발급, 발급 직후 1회성 원문 노출·복사 배너, 활성/만료 상태 및 최근 사용 시각 표시, 즉시 폐기 기능 제공.
+  - AI 클라이언트(`Antigravity / Cursor JSON`, `Claude Code CLI`, `cURL`)별 원클릭 연결 설정 복사 탭 및 업데이트 노트(`featureHistory.js`) 신규 항목 반영.
+- **검증**: `McpTokens.test.js` 단위 테스트 추가 후 Vitest 전체 테스트(**11개 파일 / 33개 테스트**) 및 `vite build` 프로덕션 빌드 정상 통과.

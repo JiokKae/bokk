@@ -238,6 +238,13 @@ export const FEATURE_HISTORY_CATEGORIES = [
 		mainTitle: "UI 리뉴얼 & 성능·보안 개선",
 		updates: [
 			{
+				date: "2026.12.14",
+				tag: "추가",
+				title: "MCP (AI 에이전트) 원격 연동 및 개인용 API 토큰 지원",
+				description:
+					"관리 메뉴의 'MCP 토큰' 페이지에서 개인용 API 토큰을 발급해 Claude, Cursor 등 MCP 지원 AI 도구와 연결할 수 있습니다. 별도 프로그램 설치 없이 내 웹링크·유튜브 플레이리스트 관리와 게시판 글 조회를 대화형으로 이용할 수 있습니다.",
+			},
+			{
 				date: "2026.11.22",
 				tag: "개선",
 				title: "전체 화면 UI 디자인 전면 리뉴얼",
