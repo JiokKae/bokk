@@ -646,7 +646,21 @@
   - `src/styles/tailwind.css`를 표준 `@import "tailwindcss";` (Preflight 활성화)로 단순화하고 `App.css`의 레거시 게시판/그리드 규칙 정리.
   - 데스크톱(`1440×900`)·모바일(`390×844`) 전 주요 페이지 실화면 캡처 검수 및 Vitest 31/31·`vite build` 통과 완료.
 
-### 5.68 Dependabot 보안 취약점 일괄 패치 (2026-12-12)
+### 5.68 웹링크 통합 관리 페이지 개편, 접기/펼치기, 드래그 휠 스크롤 개선 및 저장소 익명화 (2026-11-23)
+- **UI 세부 버그 수정 (`SearchSelector.js`, `Weblink.js`, `Weblink.module.css`)**:
+  - `SearchSelector` 활성 포털 아이콘 링(`ring-2`)의 상하 잘림을 부모 세로 패딩(`py-1`)으로 보정.
+  - Bootstrap 제거 후 누락되었던 `Weblink` 버튼의 `border-radius: 0.375rem` 및 호버 트랜지션을 `Weblink.module.css`에 직접 복구.
+- **웹링크 관리 통합 및 경로 정리 (`App.js`, `Home.js`, `manage/Weblink.js`)**:
+  - 별도 메뉴였던 `볶음밥 웹링크`(`BuiltinWeblink.js` 삭제)를 `내 웹링크`에 통합하고 메뉴명·페이지 제목을 **웹링크** / **웹링크 관리**로 변경, 경로를 `/manage/weblink/`로 정리(기존 `/manage/myWeblink/`, `/manage/builtinWeblink/` 자동 리다이렉트).
+  - 빌트인(`bokk`) 섹션을 커스텀 웹링크와 동일한 카드·리스트 레이아웃으로 통일하고, 수정/삭제 대신 **숨기기/보이기** 토글 버튼 및 `숨김` 뱃지 적용.
+- **그룹별 접기/펼치기 & Pointer Events 드래그 UX 개선 (`manage/Weblink.js`, `useWeblinkDnD.js`, `weblinkUtil.js`)**:
+  - 각 그룹별 접기/펼치기, 상단 `모두 접기`/`모두 펼치기`, `localStorage` 상태 유지 및 드래그 시 접힌 그룹 헤더 자동 펼침 지원.
+  - 관리 페이지 드래그를 HTML5 `draggable`에서 Pointer Events 방식으로 전환하여 **드래그 중 마우스 휠 스크롤** 및 **상·하단 자동 스크롤**을 지원(홈 화면 `useWeblinkDnD.js`에도 가장자리 자동 스크롤 추가).
+  - `reorderWeblinksAcrossGroups`에서 `targetIndex === null` 경로 호출 시 비어있지 않은 그룹의 기존 항목이 유실되던 버그를 근본 수정하고 `utils.test.js`에 회귀 테스트 추가.
+- **Public 저장소 보안 점검 및 히스토리 익명화**:
+  - 문서 내 로컬 절대 경로, 사설 IP, 로컬 도구명을 일반 표현으로 익명화하고 `git-filter-repo`로 `master` 전체 커밋 히스토리에서 잔여 문자열 0건으로 정리.
+
+### 5.69 Dependabot 보안 취약점 일괄 패치 (2026-12-12)
 - **패키지 보안 업데이트 (`package.json`, `package-lock.json`)**:
   - `react-router-dom` / `react-router`: `7.18.4` → **`7.18.7`** (`GHSA-2rq8-3rm6-2w8f`, `GHSA-qhgm-jj2j-75wj` High 2건 해소).
   - `gh-pages`: `5.0.0` → **`6.3.0`** (하위 `globby@6.1.0` / `glob@7.2.3` 의존성 제거 → `fast-glob` 전환으로 `GHSA-c6wh-w8c3-cv3g` Moderate 해소).
