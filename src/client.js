@@ -21,6 +21,14 @@ export const getMcpEndpointUri = () => {
 	return `${normalizedBase}/mcp.php`;
 };
 
+export const getDownloadFileUri = (fileId) => {
+	const gqlUri = getGraphqlUri() || "https://jiokkae.com/api/";
+	const normalizedBase = gqlUri
+		.replace(/\/index\.php$/i, "")
+		.replace(/\/+$/, "");
+	return `${normalizedBase}/download.php?id=${encodeURIComponent(fileId)}`;
+};
+
 const link = createHttpLink({
 	uri: getGraphqlUri(),
 	credentials: "include",
@@ -37,6 +45,9 @@ const client = new ApolloClient({
 			},
 			Writer: {
 				keyFields: ["name", "type"],
+			},
+			FileUser: {
+				keyFields: false,
 			},
 		},
 	}),

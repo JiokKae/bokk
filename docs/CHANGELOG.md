@@ -676,3 +676,13 @@
   - 토큰 별칭·유효기간(`무기한`/`30일`/`90일`/`1년`) 지정 발급, 발급 직후 1회성 원문 노출·복사 배너, 활성/만료 상태 및 최근 사용 시각 표시, 즉시 폐기 기능 제공.
   - AI 클라이언트(`Antigravity / Cursor JSON`, `Claude Code CLI`, `cURL`)별 원클릭 연결 설정 복사 탭 및 업데이트 노트(`featureHistory.js`) 신규 항목 반영.
 - **검증**: `McpTokens.test.js` 단위 테스트 추가 후 Vitest 전체 테스트(**11개 파일 / 33개 테스트**) 및 `vite build` 프로덕션 빌드 정상 통과.
+
+### 5.71 다운로드 파일별 업로더 및 공유 유저 전용 조회·다운로드 구현 (2026-12-27)
+- **인증 다운로드 URL 및 GraphQL 연동 (`src/client.js`, `src/constants/querys.js`)**:
+  - GraphQL 서버 엔드포인트 기반 인증 스트리밍 다운로드 URL 파생 유틸(`getDownloadFileUri`) 추가.
+  - `FILES` 쿼리에 `id`, `name`, `uploader`, `sharedUsers`, `canManageShare` 필드를 확장하고 `SEARCH_USERS_FOR_FILE_SHARE`, `ADD_FILE_SHARE`, `REMOVE_FILE_SHARE` 쿼리/뮤테이션 추가.
+- **다운로드 목록 및 공유 관리 UI (`src/routers/Download.js`, `src/components/DownloadCard.js`, `src/components/Download/FileShareModal.js`, `src/constants/featureHistory.js`)**:
+  - 비로그인 접근 시 `/signin/` 리다이렉트, 접근 가능한 파일이 없을 때 빈 상태 안내 UI 표시.
+  - 카드에 업로더·업로드된 날짜·파일 크기 3열 메타데이터와 인증 다운로드 링크를 표시하고, 업로더 본인에게만 `공유 설정` / `공유 N명` 버튼 노출.
+  - `FileShareModal`에서 닉네임 디바운스 검색 기반 공유 유저 추가·해제 UI 제공(보안상 로그인 아이디 검색 및 노출 차단, 별도 관리자 예외 제거), 업데이트 노트(`featureHistory.js`) 반영.
+- **검증**: `Download.test.js` 단위 테스트 추가 후 Vitest 전체 테스트(**12개 파일 / 37개 테스트**) 및 `vite build` 프로덕션 빌드 정상 통과.

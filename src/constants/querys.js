@@ -247,12 +247,54 @@ export const DELETE_MESSAGE = gql`
 	}
 `;
 
+const FILE_FIELDS = gql`
+	fragment FileFields on File {
+		id
+		name
+		url
+		date
+		size
+		uploader {
+			name
+		}
+		sharedUsers {
+			name
+		}
+		canManageShare
+	}
+`;
+
 export const FILES = gql`
+	${FILE_FIELDS}
 	query Files {
 		files {
-			url
-			date
-			size
+			...FileFields
+		}
+	}
+`;
+
+export const SEARCH_USERS_FOR_FILE_SHARE = gql`
+	query SearchUsersForFileShare($keyword: String!) {
+		searchUsersForFileShare(keyword: $keyword) {
+			name
+		}
+	}
+`;
+
+export const ADD_FILE_SHARE = gql`
+	${FILE_FIELDS}
+	mutation AddFileShare($fileId: Int!, $targetNickname: String!) {
+		addFileShare(fileId: $fileId, targetNickname: $targetNickname) {
+			...FileFields
+		}
+	}
+`;
+
+export const REMOVE_FILE_SHARE = gql`
+	${FILE_FIELDS}
+	mutation RemoveFileShare($fileId: Int!, $targetNickname: String!) {
+		removeFileShare(fileId: $fileId, targetNickname: $targetNickname) {
+			...FileFields
 		}
 	}
 `;
